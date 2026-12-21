@@ -23,7 +23,7 @@ namespace PayloadSender
 {
     internal partial class Payload_Sender : Form // 71, 117
     {
-        internal const string version = "2.67.99"
+        internal const string version = "2.67.102"
         ;
 
 
@@ -73,7 +73,8 @@ namespace PayloadSender
 #if !DEBUG
             // Hide debug controls
             toggleDebugServerBtn.Visible = false;
-            scaleBtn.Visible = false;
+            //SavedPayloads1Btn.Visible = false;
+            //SavedPayloads2Btn.Visible = false;
 #endif
             // Load & apply saved control states/values
             LoadSavedSettings();
@@ -606,18 +607,23 @@ namespace PayloadSender
 
 
 
-                try {
+                try
+                {
+                    Venat?.Invoke(editStatusLabel, "Sending...");
+
                     // Avoid miscounting on user error
                     PayloadPath = PayloadPath.Trim(';');
 
                     // Verify provided file path(s)
                     if (PayloadPath.Contains(";"))
                     {
-                        if (PayloadPath.Split(';').Any(file => !File.Exists(file))) {
+                        if (PayloadPath.Split(';').Any(file => !File.Exists(file)))
+                        {
                             throw new FileNotFoundException($"One or more provided paths was invalid\nPath: {PayloadPath.Replace(";", ";\n")}");
                         }
                     }
-                    else if (!File.Exists(PayloadPath)) {
+                    else if (!File.Exists(PayloadPath))
+                    {
                         throw new FileNotFoundException($"Provided payload path was invalid.\nPath: {PayloadPath}");
                     }
 
@@ -650,13 +656,11 @@ namespace PayloadSender
 
                         if (sent < payload.Length)
                         {
-                            error = "(not all data was sent)";
-                            goto fack;
+                            throw new IOException(error = "(not all data was sent)");
                         }
                         if (sent > payload.Length)
                         {
-                            error = "(sent more than filesize?!)";
-                            goto fack;
+                            throw new IOException(error = "(sent more than filesize?!)");
                         }
 
                         echo("loader sent without error.\n");
@@ -670,13 +674,15 @@ namespace PayloadSender
                     // Reset socket and send the payload provided in the PayloadPathBox
                     sent = 0;
 
-                    foreach(var path in PayloadPath.Split(';'))
+                    string path = string.Empty;
+                    string[] paths = PayloadPath.Split(';');
+                    for (int i = 0; i < paths.Length; i++)
                     {
                         // Not the most-efficient way of doing it, but whatever. The tool's lightweight-enough that it doesn't really matter
                         PayloadSocket = new TcpClient();
                         PayloadSocket.Connect(new IPEndPoint(IPAddress.Parse(getIPBoxValue().ToString()), Convert.ToInt32(getPortBoxValue())));
+                        path = paths[i];
 
-                        echo(path);
                         if (sent != 0)
                         {
                             echo($"waiting; already sent 0x{sent:X} bytes");
@@ -702,50 +708,45 @@ namespace PayloadSender
 
                         if (sent < payload.Length)
                         {
-                            error = "(not all data was sent)";
-                            goto fack;
+                            throw new IOException(error = "(not all data was sent)");
                         }
 
                         if (sent > payload.Length)
                         {
-                            error = "(sent more than filesize?!)";
-                            goto fack;
+                            throw new IOException(error = "(sent more than filesize?!)");
                         }
 
                         echo("");
-                        Venat?.Invoke(editStatusLabel, "Success");
+                        if (paths.Length < 2)
+                        {
+                            Venat?.Invoke(editStatusLabel, $"Success");
+                            continue;
+                        }
+                        Venat?.Invoke(editStatusLabel, $"Success {i + 1}/{paths.Length}");
                     }
-                    
-                    continue;
-
-
-
-                fack:
-                    echo($"sent the wrong amount of data; see exception message");
-
-                    Venat?.Invoke(editStatusLabel, "TCP Error");
-                    MessageBox.Show($"Error: Sent amount wasn't equal to the size of the selected file.\nSent 0x{sent:X} out of 0x{payload.Length:X}", error);
-                }
-
-                // Handle socket errors like invalid IP/Port, or a nonexistent client
-                catch (SocketException err)
-                {
-                    echo($"A SocketException was raised in {nameof(Connect)}().\nMessage:\n\t{err.Message.Replace("\n", "\n\t")}");
-                    Venat?.Invoke(editStatusLabel, "Socket Error");
-                    
-                    MessageBox.Show($"Socket Error: Please verify the provided IP and Port, and that the payload loader is running.", err.Message);
                 }
 
                 // Handle missing payload file
-                catch (FileNotFoundException e)
-                {
+                catch (FileNotFoundException e) {
                     echo($"File doesn't exist, doing jack.\n{e.Message}");
-                    Venat?.Invoke(editStatusLabel, "File Error!");
+                    Venat?.Invoke(editStatusLabel, "Invalid Path");
                     MessageBox.Show("Invalid payload path provided (File doesn't exist). Please update the path.\nPath: " + PayloadPath, $"Payload Path did not point to a valid file.");
                 }
+                catch (IOException err) {
+                    echo($"IO Exception raised. mesage: {err.Message}");
+                    MessageBox.Show($"IOException occured when sending payload:\nMessage: {err.Message}");
+                }
+
+                // Handle socket errors like invalid IP/Port, or a nonexistent client
+                catch (SocketException err) {
+                    echo($"A SocketException was raised in {nameof(Connect)}().\nMessage:\n\t{err.Message.Replace("\n", "\n\t")}");
+                    Venat?.Invoke(editStatusLabel, "Socket Error");
+
+                    MessageBox.Show($"Socket Error: Please verify the provided IP and Port, and that the payload loader is running.", err.Message);
+                }
+
                 finally {
-                    if (PayloadSocket?.Connected ?? false)
-                    {
+                    if (PayloadSocket?.Connected ?? false) {
                         PayloadSocket?.Close();
                     }
 
@@ -753,7 +754,8 @@ namespace PayloadSender
                     sent = 0;
                     ReadyToConnect = false;
 
-                    for (int i = 0; i++ < 5 && !ReadyToConnect;) { // Reworked sleep to be canceled by subsequent payload requests
+                    for (int i = 0; i++ < 5 && !ReadyToConnect;)
+                    { // Reworked sleep to be canceled by subsequent payload requests
                         Thread.Sleep(1000);
                     }
                     Venat?.Invoke(editStatusLabel, "");
@@ -1335,9 +1337,6 @@ namespace PayloadSender
             TogglePlatformButtonsVisibility();
         }
 
-
-
-
         private void ElfdrPortBox_TextChanged(object sender, EventArgs e)
         {
             if (Int32.TryParse(ElfdrPortBox.Text, out var port))
@@ -1346,6 +1345,16 @@ namespace PayloadSender
             }
         }
 
+
+        private void SavedPayloads1Btn_Click(object sender, EventArgs e)
+        {
+            PayloadPathBox.Text = "C:\\Users\\blob\\Dev\\prospero\\payloads\\klogsrv-ps5-0.9.elf;C:\\Users\\blob\\Dev\\prospero\\payloads\\kstuff111b.elf;C:\\Users\\blob\\Dev\\prospero\\payloads\\ps5-backpork.elf";
+        }
+
+        private void SavedPayloads2Btn_Click(object sender, EventArgs e)
+        {
+            PayloadPathBox.Text = "\\\\wsl.localhost\\Debian\\home\\blobian\\prospero\\repos\\NDGamePatcher\\dmenu_payload.bin";
+        }
 
 
 

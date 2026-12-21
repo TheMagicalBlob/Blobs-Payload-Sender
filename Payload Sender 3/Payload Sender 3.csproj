@@ -7,7 +7,7 @@
     <ProjectGuid>{B5103A5E-5FD3-4341-8DFC-BF652B414354}</ProjectGuid>
     <OutputType>WinExe</OutputType>
     <RootNamespace>Blobs_Payload_Sender</RootNamespace>
-    <AssemblyName>Payload Sender 2.68.99</AssemblyName>
+    <AssemblyName>Payload Sender 2.67.102</AssemblyName>
     <TargetFrameworkVersion>v4.7.2</TargetFrameworkVersion>
     <FileAlignment>512</FileAlignment>
     <AutoGenerateBindingRedirects>true</AutoGenerateBindingRedirects>
@@ -82,7 +82,7 @@
     <Compile Include="PayloadSender.Designer.cs">
       <DependentUpon>PayloadSender.cs</DependentUpon>
     </Compile>
-    <Compile Include="PayloadSender.Design.cs">
+    <Compile Include="PayloadSender.Visuals.cs">
       <SubType>Form</SubType>
     </Compile>
     <Compile Include="Payload_Sender.dmenu_type_ids.cs">

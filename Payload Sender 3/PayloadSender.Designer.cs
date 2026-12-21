@@ -62,10 +62,11 @@ namespace PayloadSender
             this.arrowLabel = new System.Windows.Forms.Label();
             this.StatusLabel = new System.Windows.Forms.Label();
             this.toggleDebugServerBtn = new System.Windows.Forms.Button();
-            this.scaleBtn = new System.Windows.Forms.Button();
             this.ElfdrPortBox = new System.Windows.Forms.TextBox();
             this.elfdrPortBoxLabel = new System.Windows.Forms.Label();
             this.portBoxLabel = new System.Windows.Forms.Label();
+            this.SavedPayloads1Btn = new System.Windows.Forms.Button();
+            this.SavedPayloads2Btn = new System.Windows.Forms.Button();
             ((System.ComponentModel.ISupportInitialize)(this.numericUpDown1)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.numericUpDown2)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.numericUpDown3)).BeginInit();
@@ -511,30 +512,15 @@ namespace PayloadSender
             this.toggleDebugServerBtn.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
             this.toggleDebugServerBtn.Font = new System.Drawing.Font("Verdana", 6.5F);
             this.toggleDebugServerBtn.ForeColor = System.Drawing.Color.Fuchsia;
-            this.toggleDebugServerBtn.Location = new System.Drawing.Point(293, 32);
+            this.toggleDebugServerBtn.Location = new System.Drawing.Point(159, 4);
             this.toggleDebugServerBtn.Margin = new System.Windows.Forms.Padding(2, 3, 2, 3);
             this.toggleDebugServerBtn.Name = "toggleDebugServerBtn";
-            this.toggleDebugServerBtn.Size = new System.Drawing.Size(46, 20);
+            this.toggleDebugServerBtn.Size = new System.Drawing.Size(40, 20);
             this.toggleDebugServerBtn.TabIndex = 50;
             this.toggleDebugServerBtn.TabStop = false;
             this.toggleDebugServerBtn.Text = "Start Local Server";
             this.toggleDebugServerBtn.UseVisualStyleBackColor = true;
             this.toggleDebugServerBtn.Click += new System.EventHandler(this.toggleDebugServerBtn_Click);
-            // 
-            // scaleBtn
-            // 
-            this.scaleBtn.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
-            this.scaleBtn.Font = new System.Drawing.Font("Microsoft Sans Serif", 6.5F);
-            this.scaleBtn.ForeColor = System.Drawing.Color.Fuchsia;
-            this.scaleBtn.Location = new System.Drawing.Point(320, 56);
-            this.scaleBtn.Margin = new System.Windows.Forms.Padding(2, 3, 2, 3);
-            this.scaleBtn.Name = "scaleBtn";
-            this.scaleBtn.Size = new System.Drawing.Size(64, 20);
-            this.scaleBtn.TabIndex = 51;
-            this.scaleBtn.TabStop = false;
-            this.scaleBtn.Text = "scale";
-            this.scaleBtn.UseVisualStyleBackColor = true;
-            this.scaleBtn.Click += new System.EventHandler(this.scaleBtn_Click);
             // 
             // ElfdrPortBox
             // 
@@ -575,15 +561,48 @@ namespace PayloadSender
             this.portBoxLabel.TabIndex = 54;
             this.portBoxLabel.Text = "payload";
             // 
+            // SavedPayloads1Btn
+            // 
+            this.SavedPayloads1Btn.BackColor = System.Drawing.Color.Black;
+            this.SavedPayloads1Btn.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
+            this.SavedPayloads1Btn.Font = new System.Drawing.Font("Microsoft Sans Serif", 7.5F);
+            this.SavedPayloads1Btn.ForeColor = System.Drawing.Color.Fuchsia;
+            this.SavedPayloads1Btn.Location = new System.Drawing.Point(281, 32);
+            this.SavedPayloads1Btn.Margin = new System.Windows.Forms.Padding(2, 3, 2, 3);
+            this.SavedPayloads1Btn.Name = "SavedPayloads1Btn";
+            this.SavedPayloads1Btn.Size = new System.Drawing.Size(57, 23);
+            this.SavedPayloads1Btn.TabIndex = 55;
+            this.SavedPayloads1Btn.Text = "Saved 1";
+            this.SavedPayloads1Btn.UseVisualStyleBackColor = false;
+            this.SavedPayloads1Btn.Visible = false;
+            this.SavedPayloads1Btn.Click += new System.EventHandler(this.SavedPayloads1Btn_Click);
+            // 
+            // SavedPayloads2Btn
+            // 
+            this.SavedPayloads2Btn.BackColor = System.Drawing.Color.Black;
+            this.SavedPayloads2Btn.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
+            this.SavedPayloads2Btn.Font = new System.Drawing.Font("Microsoft Sans Serif", 7.5F);
+            this.SavedPayloads2Btn.ForeColor = System.Drawing.Color.Fuchsia;
+            this.SavedPayloads2Btn.Location = new System.Drawing.Point(281, 58);
+            this.SavedPayloads2Btn.Margin = new System.Windows.Forms.Padding(2, 3, 2, 3);
+            this.SavedPayloads2Btn.Name = "SavedPayloads2Btn";
+            this.SavedPayloads2Btn.Size = new System.Drawing.Size(57, 23);
+            this.SavedPayloads2Btn.TabIndex = 56;
+            this.SavedPayloads2Btn.Text = "Saved 2";
+            this.SavedPayloads2Btn.UseVisualStyleBackColor = false;
+            this.SavedPayloads2Btn.Visible = false;
+            this.SavedPayloads2Btn.Click += new System.EventHandler(this.SavedPayloads2Btn_Click);
+            // 
             // Payload_Sender
             // 
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.None;
             this.BackColor = System.Drawing.Color.Black;
             this.ClientSize = new System.Drawing.Size(387, 257);
+            this.Controls.Add(this.SavedPayloads2Btn);
+            this.Controls.Add(this.SavedPayloads1Btn);
             this.Controls.Add(this.ElfdrPortBox);
             this.Controls.Add(this.portBoxLabel);
             this.Controls.Add(this.elfdrPortBoxLabel);
-            this.Controls.Add(this.scaleBtn);
             this.Controls.Add(this.toggleDebugServerBtn);
             this.Controls.Add(this.StatusLabel);
             this.Controls.Add(this.elfElfdrBtn);
@@ -666,10 +685,11 @@ namespace PayloadSender
         private System.Windows.Forms.Label arrowLabel;
         private System.Windows.Forms.Label StatusLabel;
         private System.Windows.Forms.Button toggleDebugServerBtn;
-        private System.Windows.Forms.Button scaleBtn;
         private System.Windows.Forms.TextBox ElfdrPortBox;
         private System.Windows.Forms.Label elfdrPortBoxLabel;
         private System.Windows.Forms.Label portBoxLabel;
+        private System.Windows.Forms.Button SavedPayloads1Btn;
+        private System.Windows.Forms.Button SavedPayloads2Btn;
     }
 }
 
